@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 29 31">
+  <!-- Generator: Adobe Illustrator 29.6.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 207)  -->
+  <defs>
+    <linearGradient id="linear-gradient" x1="-4.783" y1="31.62" x2="20.9" y2="-10.318" gradientTransform="translate(0 33) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dadada"/>
+      <stop offset="1" stop-color="#a69e88"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="5.404" y1="37.859" x2="31.087" y2="-4.079" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient2" x1="-.886" y1="34.081" x2="25.013" y2="-8.208" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient3" x1="11.321" y1="41.482" x2="37.004" y2="-.456" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient4" x1="14.399" y1="13.732" x2="14.399" y2="16.704" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity=".3"/>
+      <stop offset=".962" stop-color="#dadada" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M12.763,13.537v15.93H2.535c-.119,0-.594-.519-.594-.649v-15.281h10.823Z" fill="url(#linear-gradient)"/>
+  <path d="M26.858,13.537v15.212c0,.185-.441.718-.594.718h-10.028v-15.93h10.622Z" fill="url(#linear-gradient1)"/>
+  <path d="M1.62,7.042c-.21,0-.62.739-.62,1.115v5.38h10.075v-6.35l.081-.145H1.62Z" fill="url(#linear-gradient2)"/>
+  <path d="M27.392,7.042h-9.359l.079.145v6.35h9.888v-5.38c0-.377-.403-1.115-.608-1.115Z" fill="url(#linear-gradient3)"/>
+  <path d="M7.112,7.042h14.776c.4-.403.847-.679,1.171-1.167,1.604-2.415-.669-5.591-3.357-5.4-2.433.173-4.232,3.399-5.136,5.404-.157.035-.107-.022-.149-.088-.252-.397-.467-.968-.711-1.394-.781-1.359-1.917-3.031-3.391-3.658C7.078-.638,3.801,3.628,6.272,6.291c.258.279.599.457.84.751ZM17.669,4.149c.817-1.148,2.169-2.594,3.507-1.202,1.69,1.758-.857,2.871-2.243,3.308-.873.276-1.784.437-2.686.581-.141-.142,1.226-2.411,1.423-2.688ZM7.923,2.842c1.325-1.217,2.634.219,3.409,1.306.196.275,1.561,2.548,1.422,2.689-1.406-.222-4.43-.79-5.268-2.055-.438-.662-.095-1.451.437-1.939Z" fill="#fff"/>
+  <path d="M18.112,7.042h-7.134v6.495h7.134v-6.495Z" fill="#fff"/>
+  <path d="M16.332,12.231h-3.619v17.236h3.619V12.231Z" fill="#fff"/>
+  <rect x="1.94" y="13.537" width="24.918" height="3.654" fill="url(#linear-gradient4)"/>
+</svg>

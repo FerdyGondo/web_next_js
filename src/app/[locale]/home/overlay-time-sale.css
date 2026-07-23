@@ -1,0 +1,173 @@
+@-webkit-keyframes threeToysActive {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 150%;
+  }
+  100% {
+    background-position: 150% 200%;
+  }
+}
+@keyframes threeToysActive {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 150%;
+  }
+  100% {
+    background-position: 150% 200%;
+  }
+}
+.time-sale-modal-overlay {
+  width: 100%;
+  min-height: 100dvh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  padding: 24px 12px;
+  background-color: rgba(0, 0, 0, 0.46);
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 999;
+}
+
+.time-sale-modal-window {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 48px);
+  position: relative;
+}
+
+.time-sale-modal-scroll {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background-color: var(--background-color);
+  -webkit-box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+          box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+}
+
+.time-sale-modal-window .hide-btn-sec {
+  width: 34px;
+  height: 34px;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  z-index: 2;
+  cursor: pointer;
+}
+.time-sale-modal-window .hide-btn-sec .x-button-sec {
+  width: 30px;
+  height: 30px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  color: var(--color-white);
+  background: var(--color-black);
+  border-radius: 50%;
+  -webkit-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.time-sale-trigger-container {
+  --time-sale-trigger-edge-gap: 18px;
+  --time-sale-trigger-slide-duration: 0.4s;
+  position: fixed;
+  right: 18px;
+  bottom: 24px;
+  z-index: 100;
+  opacity: 1;
+  -webkit-transform: translate3d(0, 0, 0);
+          transform: translate3d(0, 0, 0);
+  -webkit-transition: opacity 0.18s ease-out, -webkit-transform var(--time-sale-trigger-slide-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.18s ease-out, -webkit-transform var(--time-sale-trigger-slide-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--time-sale-trigger-slide-duration) cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease-out;
+  transition: transform var(--time-sale-trigger-slide-duration) cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease-out, -webkit-transform var(--time-sale-trigger-slide-duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+@media (min-width: 768px) {
+  .time-sale-trigger-container {
+    --time-sale-trigger-edge-gap: 100px;
+    --time-sale-trigger-slide-duration: 0.28s;
+    right: 100px;
+    bottom: 100px;
+  }
+}
+.time-sale-trigger-container--hidden {
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translate3d(calc(100% + var(--time-sale-trigger-edge-gap) + 16px), 0, 0);
+          transform: translate3d(calc(100% + var(--time-sale-trigger-edge-gap) + 16px), 0, 0);
+  z-index: 1000;
+}
+@media (min-width: 768px) {
+  .time-sale-trigger-container--hidden {
+    -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+  }
+}
+
+.time-sale-trigger-button {
+  display: block;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+}
+
+.time-sale-trigger {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  -webkit-box-shadow: 3px 5px 5px 0 rgba(0, 0, 0, 0.35);
+          box-shadow: 3px 5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.time-sale-trigger img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.time-sale-trigger .radial-progress {
+  width: 80px;
+  height: 80px;
+  --size: 80px;
+  --thickness: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-sale-trigger-container {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+/*# sourceMappingURL=overlay-time-sale.css.map */

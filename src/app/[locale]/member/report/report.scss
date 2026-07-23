@@ -1,0 +1,171 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#report-page {
+  font-size: 1rem;
+  background: var(--background-gradient-angle);
+
+  ul {
+    a {
+      display: grid;
+      grid-template-columns: 5.7rem 1fr 3rem 4.8rem;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+
+      @include tablet {
+        grid-template-columns: 5.7rem 1fr 4rem 4.8rem;
+      }
+
+      .grid-item {
+        &:nth-child(n + 3) {
+          text-align: center;
+        }
+
+        .pf-name-sec {
+          max-width: 96px;
+          display: block;
+          font-size: 0.85rem;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .pf-session-info {
+          font-size: 0.75rem;
+
+          span {
+            margin-left: 1px;
+            font-size: 0.64rem;
+          }
+
+          time {
+            display: block;
+          }
+
+          .slides-sec {
+            position: relative;
+            overflow: hidden;
+            width: auto;
+            min-width: 106px;
+            height: 20px;
+
+            .slideContents {
+              position: relative;
+              text-align: center;
+              -webkit-user-select: none;
+              user-select: none;
+              transition: transform 0.6s;
+
+              section {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                text-align: left;
+                transform: translateX(100%);
+                transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+
+                animation: autoplay-slideItem2 12s
+                  cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+              }
+
+              #slide1 {
+                animation-delay: 0s;
+              }
+              #slide2 {
+                animation-delay: -6s;
+              }
+            }
+          }
+        }
+
+        .point-sec {
+          time {
+            display: inline;
+          }
+        }
+      }
+
+      .icon-favorite-sec {
+        width: 1.9rem;
+        height: 1.9rem;
+
+        .fa-solid {
+          color: #fc3259;
+        }
+      }
+
+      .thumb-sec {
+        position: relative;
+        border-radius: 0.4rem;
+        overflow: hidden;
+
+        .pf-status-sec {
+          position: absolute;
+          width: 3.5rem;
+          height: 0.75rem;
+
+          @include pf-status-sec;
+
+          font-size: 0.5rem;
+          bottom: 0;
+          right: 0;
+        }
+
+        .free-chat {
+          @include free-chat;
+        }
+
+        .chat-mode {
+          @include chat-mode;
+        }
+
+        .vibe-mode {
+          @include vibe-mode;
+        }
+
+        .w-vibe-mode {
+          @include w-vibe-mode;
+        }
+
+        .t-vibe-mode {
+          @include t-vibe-mode;
+        }
+
+        .two-shot-mode {
+          @include two-shot-mode;
+        }
+
+        .standby-mode {
+          @include standby-mode;
+        }
+
+        .offline-mode {
+          @include offline-mode;
+        }
+
+        .callme-mode {
+          @include callme-mode;
+        }
+      }
+    }
+  }
+}
+
+@include zoom;
+@include shine;
+
+@keyframes autoplay-slideItem2 {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  50.001%,
+  96% {
+    transform: translateX(100%);
+  }
+}

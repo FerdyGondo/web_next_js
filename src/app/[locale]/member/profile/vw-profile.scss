@@ -1,0 +1,65 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#profile-page {
+  background: var(--background-gradient-angle);
+
+  .profile-img-sec {
+    margin: 30px 0 30px;
+
+    label {
+      display: block;
+      width: 180px;
+      height: 180px;
+      margin: auto auto 20px;
+      text-align: center;
+      border-radius: 50%;
+      border: 8px solid var(--profile-img-border-color);
+      position: relative;
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      .fa-user {
+        display: block;
+        font-size: 100px;
+        color: #ffffff80;
+        line-height: 150px;
+      }
+
+      .icon-camera {
+        display: block;
+        width: 40px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        line-height: 38px;
+        border-width: 3px;
+        border-color: var(--profile-img-border-color);
+        background-color: var(--profile-img-camera-background-color);
+        border-radius: 50%;
+        position: absolute;
+        bottom: 3px;
+        right: 3px;
+
+        .fa-camera {
+          font-size: 22px;
+        }
+      }
+
+      input {
+        display: none;
+      }
+    }
+
+    p {
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  }
+
+  .auto-fades-dialog-sec {
+    @include auto-fade-dialog;
+  }
+}

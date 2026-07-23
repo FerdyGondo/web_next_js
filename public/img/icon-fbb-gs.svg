@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 29 31">
+  <!-- Generator: Adobe Illustrator 29.6.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 207)  -->
+  <defs>
+    <linearGradient id="linear-gradient" x1="14.504" y1="12.356" x2="21.748" y2="-1.951" gradientTransform="translate(0 32) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dadada"/>
+      <stop offset="1" stop-color="#a69e88"/>
+    </linearGradient>
+    <filter id="drop-shadow-1" x="15.562" y="2.375" width="13.048" height="24.901" filterUnits="userSpaceOnUse">
+      <feOffset dx="0" dy="2"/>
+      <feGaussianBlur result="blur" stdDeviation="0"/>
+      <feFlood flood-color="#000" flood-opacity=".11"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient1" x1="12.309" y1="28.445" x2="35.078" y2="5.692" xlink:href="#linear-gradient"/>
+  </defs>
+  <path d="M18.542,18.421c-.703-1.117-1.506-2.133-2.209-3.149-.803,3.657-3.312,8.532-10.137,10.97,1.405.609,3.011,1.219,4.718,1.625,5.32-2.438,7.026-6.501,7.628-9.446Z" fill="#c0bcb1"/>
+  <path d="M23.961,28.476c-.401-.813-1.907-4.164-4.015-7.719-.904,2.641-2.609,5.485-6.022,7.719,4.617,1.016,8.932,1.32,9.234,1.32h.101c.502,0,.803-.406.803-.813.101-.102,0-.305-.101-.508Z" fill="url(#linear-gradient)"/>
+  <path d="M7.702,10.092c-2.509,0-4.918,1.219-6.323,3.25C.074,15.17-.329,17.608.274,19.843c.401,1.422,1.305,3.25,3.413,4.875,8.532-2.235,10.439-8.024,10.84-11.376-2.61-2.641-5.119-3.25-6.825-3.25ZM8.605,15.069c-.302.813-1.104,1.422-1.907,1.422-.201,0-.502,0-.703-.102-1.104-.406-1.605-1.625-1.204-2.641.401-1.016,1.605-1.625,2.61-1.219,1.003.203,1.605,1.422,1.204,2.539Z" fill="#dadada"/>
+  <g filter="url(#drop-shadow-1)">
+    <path d="M20.84,25.277c-.394,0-.592-.2-.79-.499-.198-.3-3.948-8.389-4.441-13.882-.297-3.296.889-5.293,1.875-6.392,1.382-1.498,3.356-2.297,5.231-2.097,1.776.2,3.553,1.198,4.639,2.796.889,1.298,1.776,3.595.889,6.891-1.382,5.293-6.514,12.584-6.711,12.884-.198.2-.394.3-.691.3h0Z" fill="url(#linear-gradient1)"/>
+  </g>
+</svg>

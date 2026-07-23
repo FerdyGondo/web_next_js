@@ -1,0 +1,53 @@
+.csbotContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 0px;
+  z-index: 1000;
+}
+
+.iframeContainer {
+  position: relative;
+}
+
+.chatIframe {
+  border: none;
+  display: block;
+}
+
+/* Hide scrollbar */
+.iframeContainer,
+.chatIframe {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.iframeContainer::-webkit-scrollbar,
+.chatIframe::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .csbotContainer {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .chatIframe {
+    width: 100% !important;
+    max-width: 460px;
+  }
+}
+
+/* Loading indicator */
+.loadingIndicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #666;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  pointer-events: none;
+}

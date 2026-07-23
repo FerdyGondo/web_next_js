@@ -1,0 +1,29 @@
+@use '@/app/assets/scss/abstracts/mixins' as *;
+
+.radial-progress {
+  line-height: 86%;
+  background-image: linear-gradient(130deg, #cb9b51 0, #f6e27a 45%, #f6f2c0 50%, #f6e27a 55%, #cb9b51);
+  transform: rotateY(180deg);
+
+  b,
+  span {
+    display: block;
+    padding: 0;
+    text-align: center;
+    color: #7f6133;
+    font-weight: 700;
+    transform: rotateY(180deg);
+  }
+
+  b {
+    margin-top: 7px;
+    margin-bottom: 4px;
+    font-size: 0.56rem;
+    line-height: 100%;
+  }
+
+  span {
+    font-size: .75rem;
+    // font-size: .55rem;
+  }
+}

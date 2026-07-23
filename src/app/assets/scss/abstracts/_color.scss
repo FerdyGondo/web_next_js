@@ -1,0 +1,385 @@
+@use "sass:map";
+
+// Function to generate opacity variations
+@function generate-opacity-variations($color, $base-name) {
+  $variations: (
+    0: 0,
+    5: 0.05,
+    10: 0.1,
+    15: 0.15,
+    20: 0.2,
+    25: 0.25,
+    30: 0.3,
+    35: 0.35,
+    40: 0.4,
+    45: 0.45,
+    50: 0.5,
+    55: 0.55,
+    60: 0.6,
+    65: 0.65,
+    70: 0.7,
+    75: 0.75,
+    77: 0.77,
+    80: 0.8,
+    85: 0.85,
+    90: 0.9,
+    95: 0.95,
+    100: 1,
+  );
+
+  $result: ();
+  @each $percentage, $opacity in $variations {
+    $result: map.merge(
+      $result,
+      (
+        "--color-#{$base-name}-opacity-#{$percentage}": rgba($color, $opacity),
+      )
+    );
+  }
+  @return $result;
+}
+
+:root {
+  --primary-color: transparent;
+  --primary-lighter-color: transparent;
+
+  // Base Colors
+  --color-white: #fff;
+  --color-off-white: #f5f5f5;
+  --color-black: #1d1d1f;
+  --color-gray: #87878c;
+
+  // Gold Colors
+  --gold-darkest: #4c391e;
+  --gold-darker: #7f6133;
+  --gold-dark: #857352;
+  --gold-base: #d3b261;
+  --gold-warm: #cb9b51;
+  --gold-light: #e1c558;
+  --gold-lighter: #e2c888;
+  --gold-lightest: #f6e27a;
+  --gold-pale: #fff898;
+
+  // Bronze Colors
+  --bronze-darkest: #5a4a35;
+  --bronze-darker: #8a6f55;
+  --bronze-dark: #9a8565;
+  --bronze-base: #b0a080;
+  --bronze-light: #c0b090;
+  --bronze-lighter: #d0c0a0;
+  --bronze-lightest: #e0d0b0;
+  --bronze-pale: #f0e0c0;
+
+  // Navy Colors
+  --navy-darkest: #0d161f;
+  --navy-darker: #1f2937;
+  --navy-dark: #223144;
+  --navy-base: #233245;
+  --navy-light: #4b678b;
+  --navy-lighter: #6b86a8;
+  --navy-lightest: #b6c3dd;
+  --navy-accent: #466183;
+
+  // Blue Colors
+  --blue-darkest: #004a94;
+  --blue-darker: #005bb8;
+  --blue-dark: #0066d1;
+  --blue-base: #0077ed;
+  --blue-light: #3399f0;
+  --blue-lighter: #66b3f3;
+  --blue-lightest: #99ccf6;
+  --blue-pale: #cce5fb;
+
+  // Dark Colors
+  --vader-darkest: #222222;
+  --vader-darker: #333333;
+  --vader-dark: #444444;
+  --vader-base: #555555;
+  --vader-light: #666666;
+  --vader-lighter: #777777;
+  --vader-lightest: #888888;
+
+  // Gray Colors
+  --gray-darkest: #222222;
+  --gray-darker: #4f4f4f;
+  --gray-dark: #767676;
+  --gray-base: #656565;
+  --gray-light: #868686;
+  --gray-lighter: #afafaf;
+  --gray-lightest: #c9c9c9;
+  --gray-pale: #e7e7e7;
+
+  // Other Colors
+  --orange-accent: #ff5043;
+  --blue-accent-lighter: #77e1ff;
+  --blue-accent-light: #0cbff0;
+  --blue-accent: #0077ed;
+  --blue-accent-dark: #0070c9;
+  --error-color: #f63224;
+
+  --free-chat-color: #8950ff;
+  --chat-mode-color: #f26522;
+  --vibe-mode-color: #fc3259;
+  --t-vibe-mode-color: #fc3259;
+  --two-shot-mode-color: #39b54a;
+  --standby-mode-color: #2d5fb6;
+  --callme-mode-color: #0099fe;
+  --offline-mode-color: #161415;
+
+  // DXPlus Colors
+  --plus-lite-color: var(--blue-accent-light);
+  --plus-pro-color: var(--gold-light);
+
+  // Generate all opacity variations
+  @each $property, $value in generate-opacity-variations(#fff, "white") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#c4c3c3, "off-white") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#233245, "navy") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#000000, "black") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#222222, "vader") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#f6e27a, "gold") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#5a4a35, "bronze") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#0077ed, "blue") {
+    #{$property}: #{$value};
+  }
+
+  @each $property, $value in generate-opacity-variations(#c9c9c9, "gray") {
+    #{$property}: #{$value};
+  }
+
+  // Gradient > Gold
+  --gradient-gold-base: linear-gradient(
+    to right,
+    var(--gold-light) 0%,
+    var(--gold-lighter) 45%,
+    var(--gold-pale) 50%,
+    var(--gold-lighter) 55%,
+    var(--gold-light) 100%
+  );
+  --gradient-gold-slash: linear-gradient(
+    75deg,
+    var(--gold-base) 0%,
+    var(--gold-lightest) 20%,
+    var(--gold-lightest) 21%,
+    var(--gold-base) 55%
+  );
+  --gradient-gold-fade: linear-gradient(
+    to right,
+    var(--color-bronze-opacity-0) 0%,
+    var(--gold-warm) 10%,
+    var(--gold-light) 15%,
+    var(--gold-pale) 50%,
+    var(--gold-light) 85%,
+    var(--gold-warm) 90%,
+    var(--color-bronze-opacity-0) 100%
+  );
+
+  --gradient-gold-narrow: linear-gradient(
+    90deg,
+    var(--color-white-opacity-0) 0,
+    var(--gold-lightest) 40%,
+    var(--color-white-opacity-85) 50%,
+    var(--gold-lighter) 55%,
+    var(--color-white-opacity-0)
+  );
+
+  --gradient-gold-shine: linear-gradient(
+    90deg,
+    var(--gold-warm) 0,
+    var(--gold-light) 10%,
+    var(--gold-pale) 40%,
+    var(--gold-pale) 50%,
+    var(--gold-pale) 60%,
+    var(--gold-light) 90%,
+    var(--gold-warm) 100%
+  );
+
+  --gradient-gold-belt: linear-gradient(
+    90deg,
+    var(--color-gold-opacity-0) 0,
+    var(--color-gold-opacity-20) 15%,
+    var(--color-gold-opacity-40) 35%,
+    var(--color-gold-opacity-40) 65%,
+    var(--color-gold-opacity-20) 85%,
+    var(--color-gold-opacity-0)
+  );
+
+  --gradient-gold-angle: linear-gradient(
+    95deg,
+    var(--color-white) 2%,
+    var(--color-bronze-opacity-30) 55%
+  );
+
+  --gradient-darkgold-narrow: linear-gradient(
+    90deg,
+    var(--color-white-opacity-0) 0,
+    var(--gold-dark) 25%,
+    var(--gold-base) 40%,
+    var(--gold-warm) 50%,
+    var(--gold-base) 60%,
+    var(--gold-dark) 75%,
+    var(--color-white-opacity-0)
+  );
+
+  // Gradient > Bronze
+  --gradient-bronze-base: linear-gradient(
+    180deg,
+    var(--bronze-base) 10%,
+    var(--bronze-darkest) 100%
+  );
+
+  --gradient-bronze-off-fade: linear-gradient(
+    90deg,
+    var(--color-bronze-opacity-20) 0,
+    var(--bronze-dark) 12%,
+    var(--bronze-darker) 40%,
+    var(--bronze-darker) 60%,
+    var(--bronze-dark) 88%,
+    var(--color-bronze-opacity-20)
+  );
+
+  --gradient-bronze-fade: linear-gradient(
+    to right,
+    var(--color-bronze-opacity-10) 0%,
+    var(--bronze-lightest) 15%,
+    var(--bronze-pale) 50%,
+    var(--bronze-lightest) 85%,
+    var(--color-bronze-opacity-10) 100%
+  );
+
+  --gradient-bronze-belt: linear-gradient(
+    to right,
+    var(--color-bronze-opacity-0) 0%,
+    var(--color-bronze-opacity-5) 15%,
+    var(--color-bronze-opacity-10) 40%,
+    var(--color-bronze-opacity-0) 60%,
+    var(--color-bronze-opacity-5) 90%,
+    var(--color-bronze-opacity-0) 100%
+  );
+
+  // Gradient > Navy
+  --gradient-navy-base: linear-gradient(
+    180deg,
+    var(--navy-base) 10%,
+    var(--navy-darkest) 100%
+  );
+
+  --gradient-navy-angle: linear-gradient(
+    108deg,
+    var(--navy-light) 2%,
+    var(--navy-base) 40%,
+    var(--navy-darkest) 90%
+  );
+
+  --gradient-navy-belt: linear-gradient(
+    to right,
+    var(--color-navy-opacity-0) 0%,
+    var(--navy-dark) 20%,
+    var(--navy-darkest) 30%,
+    var(--navy-darkest) 70%,
+    var(--navy-dark) 80%,
+    var(--color-navy-opacity-0) 100%
+  );
+
+  --gradient-navy-shine: linear-gradient(
+    110deg,
+    var(--color-navy-opacity-0) 0,
+    var(--blue-accent-dark) 50%,
+    var(--blue-accent-lighter) 70%,
+    var(--blue-accent-dark) 71%,
+    var(--color-navy-opacity-0)
+  );
+
+  // Gradient > Vader
+  --gradient-vader-base: linear-gradient(
+    180deg,
+    var(--vader-darkest) 10%,
+    var(--vader-darker) 100%
+  );
+
+  --gradient-vader-angle: linear-gradient(
+    108deg,
+    var(--vader-base) 2%,
+    var(--vader-darker) 40%,
+    var(--vader-darkest) 90%
+  );
+
+  // Gradient > White
+  --gradient-white-shine: linear-gradient(
+    110deg,
+    var(--color-off-white-opacity-0) 0,
+    var(--color-off-white-opacity-50) 50%,
+    var(--color-white-opacity-70) 70%,
+    var(--color-off-white-opacity-50) 71%,
+    var(--color-off-white-opacity-0)
+  );
+  --gradient-white-belt: linear-gradient(
+    to right,
+    var(--color-white-opacity-0) 0,
+    var(--color-white-opacity-20) 15%,
+    var(--color-white-opacity-40) 35%,
+    var(--color-white-opacity-40) 65%,
+    var(--color-white-opacity-20) 85%,
+    var(--color-white-opacity-0)
+  );
+
+  // Gradient > Light
+  --gradient-light-base: linear-gradient(
+    180deg,
+    var(--color-white) 10%,
+    var(--color-white-opacity-50) 100%
+  );
+  --gradient-light-angle: linear-gradient(
+    108deg,
+    var(--color-white) 2%,
+    var(--color-white-opacity-30) 50%
+  );
+  --gradient-light-soft:
+    linear-gradient(260deg, var(--color-white-opacity-20), transparent),
+    linear-gradient(100deg, var(--color-white-opacity-10) 25%, transparent 0);
+
+  --gradient-rainbow: linear-gradient(
+    94deg,
+    #0090f7 0%,
+    #ba62fc 25%,
+    #f2416b 50%,
+    #f55600 75%,
+    #0090f7 100%
+  );
+
+  // Gradient > Gray
+  --gradient-gray-base: linear-gradient(
+    180deg,
+    var(--color-gray-opacity-40) 10%,
+    var(--color-gray-opacity-40) 100%
+  );
+  --gradient-gray-belt: linear-gradient(
+    to right,
+    var(--color-gray-opacity-0) 0%,
+    var(--color-gray-opacity-5) 15%,
+    var(--color-gray-opacity-10) 40%,
+    var(--color-gray-opacity-0) 60%,
+    var(--color-gray-opacity-5) 90%,
+    var(--color-gray-opacity-0) 100%
+  );
+}

@@ -1,0 +1,480 @@
+// Container mixin
+@mixin container($max-width, $padding) {
+  width: 100%;
+  margin: 0 auto;
+  max-width: $max-width;
+  padding: 0 $padding;
+
+  @include wide {
+    padding: 0;
+  }
+}
+
+@mixin icon-box-bg-black {
+  //display: block;
+  padding: 0 4px;
+  font-size: 0.624rem;
+  line-height: 18px;
+  background-color: #00000069;
+  border-radius: 4px;
+
+  i {
+    margin-right: 4px;
+    font-size: 0.69rem;
+    color: #e3e3e3;
+  }
+
+  .time {
+    margin-left: 2px;
+    font-size: 9px;
+  }
+}
+
+@mixin shine {
+  @keyframes shine {
+    0% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+@mixin popping-arrow {
+  @keyframes popping-arrow {
+    0% {
+      transform: translateY(0) rotate(-45deg);
+    }
+    30% {
+      transform: translateY(0.5em) rotate(-45deg);
+    }
+    60% {
+      transform: translateY(0) rotate(-45deg);
+    }
+  }
+}
+
+@mixin zoom {
+  @keyframes zoom {
+    0% {
+      background-position: 0% 25%;
+    }
+    50% {
+      background-position: 100% 150%;
+    }
+    100% {
+      background-position: 250% 400%;
+    }
+  }
+}
+@keyframes threeToysActive {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 150%;
+  }
+  100% {
+    background-position: 150% 200%;
+  }
+}
+
+@mixin sound-indicator {
+  @keyframes quiet {
+    25% {
+      transform: scaleY(0.6);
+    }
+    50% {
+      transform: scaleY(0.2);
+    }
+    75% {
+      transform: scaleY(0.8);
+    }
+  }
+
+  @keyframes normal {
+    25% {
+      transform: scaleY(1);
+    }
+    50% {
+      transform: scaleY(0.4);
+    }
+    75% {
+      transform: scaleY(0.6);
+    }
+  }
+
+  @keyframes loud {
+    25% {
+      transform: scaleY(1);
+    }
+    50% {
+      transform: scaleY(0.4);
+    }
+    75% {
+      transform: scaleY(1.2);
+    }
+  }
+}
+
+@mixin subtitle-sec {
+  width: 84%;
+  margin: auto auto 6px;
+  text-align: center;
+  color: var(--subtitle-color);
+  font-size: 0.86rem;
+
+  span {
+    font-size: 11px;
+    //color: #fbdd9b;
+  }
+}
+
+@mixin bg-grass {
+  background-image:
+    linear-gradient(
+      260deg,
+      var(--color-white-opacity-30) 0%,
+      var(--color-black-opacity-0) 100%
+    ),
+    linear-gradient(
+      100deg,
+      var(--color-white-opacity-10) 25%,
+      var(--color-black-opacity-0) 25%
+    );
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 0 0 2px rgba(0, 0, 0, 0.05);
+
+  //border-radius: 1rem;
+}
+
+@mixin bg-gold {
+  background-image: linear-gradient(
+    to right,
+    rgba(203, 155, 81, 0.08) 0%,
+    rgba(246, 226, 122, 0.23) 16%,
+    rgba(246, 242, 192, 0.38) 40%,
+    rgba(246, 242, 192, 0.38) 60%,
+    rgba(246, 226, 122, 0.23) 84%,
+    rgba(3, 155, 81, 0.08) 100%
+  );
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.21);
+  font-family: Futura, "Helvetica", "Arial", sans-serif;
+}
+
+// using on the preview page
+@mixin section-inside-box {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+// using on home, favorite and ranking page
+@mixin pf-status-sec {
+  // width: 8.3em;
+  // height: 22px;
+  //margin: auto 0;
+  font-size: 0.625rem;
+  font-weight: normal;
+  line-height: normal;
+  color: #ffffff;
+  border-radius: 1em 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// using on mileageExchange and pointsRewards
+@mixin shining-label {
+  display: inline-grid;
+  align-items: center;
+  height: 20px;
+  margin: 5px 10px 0 0;
+  padding: 0 10px;
+  background-image: linear-gradient(
+    90deg,
+    #cb9b51 0,
+    #f6e27a 45%,
+    #f6f2c0 50%,
+    #f6e27a 55%,
+    #cb9b51
+  );
+  border-radius: 21px 0 21px 0;
+
+  i {
+    display: inline-block;
+    width: 100%;
+    font-style: inherit;
+    text-align: center;
+    color: #7f6133;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-image: linear-gradient(
+      90deg,
+      #594323 0,
+      #9e712b 45%,
+      #f6f2c0 50%,
+      #9e712b 55%,
+      #594323
+    );
+    background-size: 500% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    opacity: 1;
+    animation: shine 5s infinite;
+  }
+}
+
+@mixin free-chat {
+  background-color: #8950ff;
+}
+
+@mixin chat-mode {
+  background-color: #f26522;
+}
+
+@mixin vibe-mode {
+  background-color: #fc3259;
+}
+
+@mixin w-vibe-mode {
+  background-color: #fc3259;
+}
+
+@mixin t-vibe-mode {
+  font-weight: bold;
+  background-image: url("/img/bg-3toy.jpg");
+  background-repeat: repeat;
+  background-size: 500% 500%;
+  animation: threeToysActive 2s ease infinite;
+}
+
+@mixin two-shot-mode {
+  background-color: #39b54a;
+}
+
+@mixin standby-mode {
+  background-color: #2d5fb6;
+}
+
+@mixin callme-mode {
+  background-color: #0099fe;
+}
+
+@mixin offline-mode {
+  background-color: #161415;
+  color: #bcc6d7;
+}
+
+// using on ranking page
+@mixin schedule-slider {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  .slide-contents {
+    position: relative;
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform 0.6s;
+
+    section {
+      text-align: left;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: translateX(100%);
+      transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    #slide1 {
+      position: relative;
+    }
+  }
+
+  .slide-item1 {
+    #slide1 {
+      transform: inherit !important;
+    }
+  }
+
+  // If there are 1 schedule
+  .slide-item1 #slide1 {
+    transform: inherit;
+  }
+
+  // If there are 2 schedules
+  .slide-item2 {
+    section {
+      animation: autoplay-slideItem2 12s cubic-bezier(0.215, 0.61, 0.355, 1)
+        infinite;
+    }
+
+    @keyframes autoplay-slideItem2 {
+      0%,
+      46%,
+      100% {
+        transform: none;
+      }
+      50% {
+        transform: translateX(-100%);
+      }
+      50.001%,
+      96% {
+        transform: translateX(100%);
+      }
+    }
+  }
+
+  .slide-item2 #slide1 {
+    animation-delay: 0s;
+  }
+  .slide-item2 #slide2 {
+    animation-delay: -6s;
+  }
+
+  // If there are 3 schedules
+  .slide-item3 {
+    section {
+      animation: autoplay-slideItem3 18s cubic-bezier(0.215, 0.61, 0.355, 1)
+        infinite;
+    }
+
+    @keyframes autoplay-slideItem3 {
+      0%,
+      29%,
+      100% {
+        transform: none;
+      }
+      33% {
+        transform: translateX(-100%);
+      }
+      33.001%,
+      96% {
+        transform: translateX(100%);
+      }
+    }
+  }
+
+  .slide-item3 #slide1 {
+    animation-delay: 0s;
+  }
+  .slide-item3 #slide2 {
+    animation-delay: -12s;
+  }
+  .slide-item3 #slide3 {
+    animation-delay: -6s;
+  }
+}
+
+@mixin auto-fade-dialog {
+  width: 90%;
+  font-size: 1rem;
+  text-align: center;
+  border-radius: 6px;
+  background-color: var(--color-black-opacity-80);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 0%);
+  padding: 28px;
+
+  @include tablet {
+    width: auto;
+  }
+
+  i {
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 1.7rem;
+  }
+}
+
+@mixin error-color {
+  color: var(--error-color);
+
+  label {
+    font-weight: 600;
+  }
+
+  select,
+  input,
+  textarea {
+    outline: 2px solid var(--error-color);
+    background: var(--color-black-opacity-50) !important;
+
+    &::placeholder {
+      color: var(--error-color);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--error-color);
+    }
+  }
+}
+
+@mixin sp {
+  @media only screen and (max-width: 767px) and (orientation: portrait) {
+    @content;
+  }
+}
+
+@mixin sp-landscape {
+  @media only screen and (max-width: 1023px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin landscape {
+  @media (min-width: 667px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media only screen and (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media only screen and (min-width: 1280px) {
+    @content;
+  }
+}
+
+@mixin widez {
+  @media only screen and (min-width: 1536px) {
+    @content;
+  }
+}
+
+@mixin glow-pulse {
+  @keyframes glow-pulse {
+    0% {
+      /* Small, dim glow */
+      filter: drop-shadow(0 0 2px rgba(0, 255, 221, 0.5));
+    }
+    50% {
+      filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5));
+    }
+    100% {
+      /* Large, bright glow */
+      filter: drop-shadow(0 0 15px rgb(0, 183, 255));
+    }
+  }
+}

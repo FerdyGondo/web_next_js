@@ -1,0 +1,16 @@
+@use "../abstracts/mixins" as *;
+
+.exchange-sec {
+  font-size: 1rem;
+  background: var(--background-gradient-angle);
+
+  .exchange-convert-sec {
+    padding-bottom: 56px;
+  }
+
+  .exchange-bonus-sec {
+    background-color: var(--exchange-sec-bg-color);
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}

@@ -1,0 +1,357 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#favorite-page {
+  font-size: 1rem;
+  background: var(--background-gradient-angle);
+
+  /* Redmine #16603: Notification App install CTA — top section */
+  .favorite-pwa-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background-color: white;
+    color: black;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+
+    .favorite-pwa-cta-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .favorite-pwa-cta-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #333;
+    }
+
+    .favorite-pwa-cta-btn {
+      flex-shrink: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #50cd54;
+      }
+    }
+  }
+
+  .list-empty {
+    font-size: 14px;
+    color: #78818c;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .empty-favorites {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+
+    .list-empty {
+      padding: 0 0 10px;
+    }
+
+    .empty-favorites-desc {
+      font-size: 14px;
+      color: #a0a8b3;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-find-performers {
+      background: linear-gradient(135deg, #fc3259 0%, #ff6b8a 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(252, 50, 89, 0.3);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(252, 50, 89, 0.4);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .card-sec {
+    &.favorite-offline {
+      margin-bottom: 0;
+    }
+
+    .card {
+      height: 80px;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 30px 30% 32.5% 10% 10%;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px;
+
+      @include tablet {
+        height: 100px;
+        gap: 8px;
+      }
+
+      .card-meta-label {
+        font-size: 0.7rem;
+        //color: var(--card-meta-label-color);
+      }
+
+      .grid-item {
+        width: 2rem;
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        margin: auto;
+
+        &.thumb-sec {
+          width: auto;
+          height: 100%;
+          cursor: pointer;
+          aspect-ratio: 4/3;
+        }
+      }
+
+      .pf-info-sec {
+        justify-content: left;
+        width: 100%;
+        //padding-left: 10px;
+
+        .pf-name-sec {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .pf-schedule {
+          min-width: 100px;
+          font-size: 0.75rem;
+          letter-spacing: -0.05rem;
+
+          @include schedule-slider;
+        }
+
+        .pf-last-login {
+          time {
+            display: block;
+          }
+        }
+      }
+
+      .icon-favorite-sec {
+        width: 1.9rem;
+        height: 1.9rem;
+
+        .fa-solid {
+          color: #fc3259;
+        }
+      }
+
+      .thumb-sec {
+        position: relative;
+        border-radius: 0.4rem;
+        overflow: hidden;
+
+        .pf-status-sec {
+          position: absolute;
+          width: 4.5rem;
+          height: 0.75rem;
+          font-size: 0.5rem;
+          bottom: 0;
+          right: 0;
+          @include pf-status-sec;
+        }
+
+        .free-chat {
+          @include free-chat;
+        }
+
+        .chat-mode {
+          @include chat-mode;
+        }
+
+        .vibe-mode {
+          @include vibe-mode;
+        }
+
+        .w-vibe-mode {
+          @include w-vibe-mode;
+        }
+
+        .t-vibe-mode {
+          @include t-vibe-mode;
+        }
+
+        .two-shot-mode {
+          @include two-shot-mode;
+        }
+
+        .standby-mode {
+          @include standby-mode;
+        }
+
+        .offline-mode {
+          @include offline-mode;
+        }
+
+        .callme-mode {
+          @include callme-mode;
+        }
+      }
+    }
+  }
+
+  .overlay {
+    .dialog {
+      width: 90%;
+      text-align: left;
+      padding: 2rem 2rem 1rem;
+
+      h2 {
+        font-size: 1.1rem;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      /* Redmine #16603: Notification App install CTA — inside settings modal */
+      .notification-install-cta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border-color-light, #eee);
+
+        .installer-icon {
+          width: 40px;
+          height: 40px;
+          display: inline-block;
+          background-image: url("/img/icon-bell-512.png");
+          background-size: 40px;
+          background-position: left center;
+          background-repeat: no-repeat;
+          padding-left: 40px;
+        }
+
+        p {
+          margin: 0;
+        }
+
+        .pwa-dx-logo {
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+          border-radius: 6px;
+        }
+
+        .notification-install-cta-text {
+          margin: 0;
+          line-height: 150%;
+          color: inherit;
+        }
+
+        .notification-install-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          align-self: flex-start;
+          height: 38px;
+          padding: 6px 14px;
+          background: #4caf50;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background 0.2s;
+
+          &:hover {
+            background: #50cd54;
+          }
+        }
+      }
+
+      p {
+        margin-bottom: 10px;
+        line-height: 150%;
+      }
+
+      .form-control {
+        .exp_sec {
+          font-size: 0.9rem;
+          line-height: 150%;
+        }
+      }
+
+      .consent-checkbox {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 0.75rem 0 1.5rem;
+
+        input {
+          margin-right: 10px;
+          border: 1px solid var(--border-color-light);
+          background-color: #000;
+        }
+      }
+
+      // .error-sec {
+      //   @include error-color;
+      // }
+    }
+
+    .error-sec {
+      @include error-color;
+    }
+  }
+}
+
+@include zoom;
+@include shine;
+
+@keyframes autoplay-slideItem2 {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  50.001%,
+  96% {
+    transform: translateX(100%);
+  }
+}

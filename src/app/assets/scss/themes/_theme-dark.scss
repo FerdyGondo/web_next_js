@@ -1,0 +1,430 @@
+// Theme: Dark
+// Description: A dark theme with gold accents
+
+html[data-theme="dark"] {
+  // Text Colors
+  --body-text-color: var(--color-white);
+  --body-text-color-off: var(--vader-lightest);
+  --body-text-color-inverse: var(--color-black);
+  --error-text-color: var(--orange-accent);
+  --emphasis-text-color: var(--gold-base);
+  --page-doc-accent-text-color: var(--blue-accent);
+  --animate-glow-text-bg-image: var(--gradient-gold-narrow);
+  --animate-glow-text-bg-color: var(--gold-light);
+
+  // Elements
+  --input-insert-text-color: var(--color-white);
+  --input-placeholder-color: var(--color-white-opacity-50);
+  --input-bg-color: var(--color-white-opacity-5);
+  --input-focus-color: var(--navy-lightest);
+  --input-reset-text-color: var(--color-white);
+  --input-reset-bg-color: var(--color-white-opacity-20);
+  --input-error-bg-color: var(--color-black-opacity-50);
+
+  --select-wrapper-color: var(--color-white);
+  --select-text-color: var(--color-white);
+  --select-bg-color: var(--color-white-opacity-20);
+  --select-option-color: var(--color-white);
+  --select-option-background-color: var(--color-black-opacity-70);
+  --select-option-checked-bg-color: var(--color-white-opacity-20);
+
+  --label-title-color: var(--color-white);
+  --label-title-bg-color: var(--color-white-opacity-20);
+  --label-title-bg-image:
+    linear-gradient(
+      356deg,
+      var(--color-white-opacity-30) 0%,
+      var(--color-white-opacity-0) 100%
+    ),
+    linear-gradient(
+      190deg,
+      var(--color-white-opacity-10) 33%,
+      var(--color-white-opacity-0) 0%
+    );
+
+  --toggle-border-color: var(--navy-lightest);
+  --toggle-bg-color: var(--color-white-opacity-80);
+
+  --radio-bg-color: var(--color-white-opacity-20);
+  --radio-input-bg-color: var(--color-black-opacity-40);
+  --radio-input-bg-color-checked: var(--blue-accent-light);
+
+  --divider-color: var(--color-white-opacity-25);
+
+  // Element > Modal
+  --modal-bg-color: var(--color-black-opacity-60);
+  --modal-inner-bg-color: var(--color-gray-opacity-20);
+  --modal-inner-h2-color: var(--color-white);
+  --modal-link-color: var(--blue-accent-light);
+  --modal-box-shadow:
+    0 0 10px var(--color-black-opacity-40),
+    0 0 1px 1px inset var(--color-white-opacity-10);
+
+  --modal-freejoin-h2-color: var(--gold-base);
+  --modal-freejoin-h2-bg-image: var(--gradient-gold-base);
+  --modal-freejoin-p-color: var(--color-white);
+  --modal-freejoin-li-color: var(--gold-base);
+  --modal-freejoin-li-icon-color: var(--gold-lighter);
+  --modal-freejoin-btn-color: var(--gold-light);
+  --modal-freejoin-btn-outline: var(--gold-darkest);
+  --modal-freejoin-btn-bg-image: conic-gradient(
+    from var(--border-angle),
+    var(--vader-darkest),
+    var(--vader-darkest) 95%
+  );
+  --modal-freejoin-btn-bg-color-hover: var(--vader-darker);
+  --modal-freejoin-btn-gradient-border-1: var(--gold-base);
+  --modal-freejoin-btn-gradient-border-2: var(--gold-lightest);
+  --modal-freejoin-btn-gradient-border-3: var(--gold-darker);
+  --modal-freejoin-bg-image: linear-gradient(
+    180deg,
+    var(--vader-darker) 0%,
+    var(--vader-darkest) 50%,
+    var(--color-black-opacity-100) 100%
+  );
+  --modal-call-action-color: var(--gold-base);
+
+  // Border Colors
+  --border-color-lightest: var(--color-off-white-opacity-15);
+  --border-color-lighter: var(--color-off-white-opacity-20);
+  --border-color-light: var(--color-off-white-opacity-40);
+  --border-color: var(--color-off-white-opacity-70);
+  --border-color-vivid: var(--color-white);
+
+  // Button Colors
+  --btn-action-color: var(--color-white);
+  --btn-action-bg-color: var(--color-white-opacity-30);
+  --btn-action-bg-image: transparent;
+  --btn-action-outline-color: var(--color-white-opacity-85);
+  --btn-action-bg-image-hover: var(--gradient-white-shine);
+  --btn-action-color-disabled: var(--color-white-opacity-30);
+  --btn-action-bg-color-disabled: var(--color-black-opacity-20);
+  --btn-action-outline-color-disabled: var(--color-white-opacity-30);
+  --btn-action-attention-border-color: var(--gold-light);
+  --btn-action-secondary-bg-color: transparent;
+  --btn-action-secondary-color: var(--color-black-opacity-50);
+  --btn-action-secondary-outline-color: var(--color-black-opacity-20);
+  --btn-freejoin-color: var(--gold-light);
+  --btn-freejoin-bg-image: linear-gradient(
+    180deg,
+    var(--color-vader-opacity-10) 0%,
+    var(--color-vader-opacity-0) 100%
+  );
+  --btn-freejoin-shadow-color: var(--gold-light);
+  --btn-freejoin-color-hover: var(--bronze-darkest);
+  --btn-freejoin-bg-image: conic-gradient(
+    from var(--border-angle),
+    var(--vader-darkest),
+    var(--vader-darkest) 95%
+  );
+  --btn-start-color: var(--color-black);
+  --btn-start-bg-color: var(--color-white-opacity-90);
+
+  // Background Colors
+  --background-color: var(--vader-darkest);
+  --background-gradient: var(--gradient-vader-base);
+  --background-gradient-angle: var(--gradient-vader-angle);
+
+  // Navigation > Header
+  --header-shadow: var(--shadow-md-dark);
+  --header-bg-color: var(--color-vader-opacity-40);
+  --header-doc-bg-color: var(--color-white-opacity-80);
+  --header-doc-border-color: var(--color-black-opacity-20);
+
+  // Navigation > Nav
+  --nav-text-color: var(--color-white);
+  --nav-bg-color: var(--primary-color);
+  --nav-bg-blur: 20px;
+  --nav-border-color: var(--color-white-opacity-20);
+  --nav-doc-text-color: var(--color-black);
+  --nav-btn-color: var(--color-white-opacity-90);
+
+  // Navigation Menu - Compact
+  --nav-menu-compact-color: var(--color-white);
+  --nav-menu-compact-bg-color: var(--color-black-opacity-77);
+  --nav-menu-compact-bg-color-pc: var(--color-white-opacity-95);
+
+  // Navigation > Menu List
+  --menu-list-bg-color: var(--color-black-opacity-77);
+  --menu-list-hover-bg-color: var(--vader-lightest);
+  --menu-list-active-bg-color: var(--color-white-opacity-20);
+  --menu-list-scrollbar-thumb-color: var(--color-black-opacity-50);
+  --menu-list-scrollbar-thumb-color-hover: var(--color-white-opacity-30);
+  --menu-list-profile-color-pc: var(--color-gray);
+  --menu-list-btn-border-color: var(--color-white-opacity-50);
+
+  --menu-list-btn-border-color-pc: var(--color-black-opacity-20);
+  --menu-list-btn-border-color-active-pc: var(--color-white-opacity-50);
+  --menu-list-active-bg-color-pc: var(--vader-dark);
+  --menu-list-gauge-color: var(--gold-base);
+  --menu-list-gauge-color-pc: var(--bronze-dark);
+  --menu-list-gauge-point-color: var(--color-white);
+  --menu-list-gauge-point-color-pc: var(--bronze-darkest);
+  --menu-list-progress-bar-bg: var(--gold-darker);
+  --menu-list-progress-bar-gradient: var(--gradient-gold-base);
+  --meta-list-meta-desc-text-color: var(--gold-lightest);
+  --meta-list-meta-desc-text-color-pc: var(--bronze-darkest);
+  --menu-list-countdown-color: var(--blue-accent-light);
+
+  // Navigation > Tab List
+  --tab-list-text-color: var(--color-white);
+  --tab-list-text-color-pc: var(--vader-light);
+  --tab-list-text-color-focus: var(--color-white);
+  --tab-list-text-color-focus-pc: var(--color-white);
+  --tab-list-input-color: var(--color-white);
+  --tab-list-icon-color: var(--color-gray);
+  --tab-list-input-bg-color: var(--color-white-opacity-20);
+  --tab-list-input-bg-color-pc: var(--color-black-opacity-20);
+  --tab-list-input-placeholder-color: var(--color-white-opacity-60);
+  --tab-list-input-placeholder-color-pc: var(--vader-light);
+
+  --tab-list-btn-bg-color: var(--color-white-opacity-10);
+  --tab-list-btn-bg-color-focus: var(--gold-dark);
+  --tab-list-btn-bg-color-pc: var(--color-black-opacity-10);
+  --tab-list-btn-bg-color-focus-pc: var(--gold-dark);
+
+  --tab-list-filter-title-color: var(--color-white-opacity-80);
+  --tab-list-filter-title-color-pc: var(--color-black-opacity-80);
+
+  // Sub Navigation
+  --subnav-text-color: var(--color-white-opacity-40);
+  --subnav-selected-text-color: var(--color-white);
+  --subnav-separated-text-color: var(--color-white-opacity-85);
+
+  --subnav-border-color: var(--color-white-opacity-20);
+  --subnav-bg-color: var(--color-vader-opacity-20);
+  --subnav-ul-bg-color: var(--color-black-opacity-15);
+  --subnav-li-bg-color: var(--color-white-opacity-10);
+  --subnav-li-border-color: var(--color-white-opacity-20);
+  --subnav-li-hover-bg-color: var(--color-off-white-opacity-30);
+  --subnav-li-selected-bg-color: var(--color-off-white-opacity-40);
+
+  --subnav-separated-li-border-color: var(--color-white-opacity-30);
+  --subnav-separated-li-bg-color: var(--color-vader-opacity-35);
+  --subnav-separated-selected-li-bg-color: var(--color-white-opacity-40);
+  --subnav-separated-li-selected-text-color: var(--color-white);
+
+  --subnav-keen-color: var(--color-white-opacity-65);
+  --subnav-keen-selected-color: var(--color-white);
+  --subnav-keen-border-color: var(--color-white-opacity-35);
+  --subnav-keen-selected-border-color: var(--color-white-opacity-40);
+  --subnav-keen-selected-bg-color: var(--color-white-opacity-40);
+  --subnav-keen-tunnel-shadow: linear-gradient(
+    -92deg,
+    var(--color-vader-opacity-90) 0%,
+    var(--color-vader-opacity-20) 70%,
+    transparent 90%
+  );
+
+  // Buttons and Links
+  --btn-link-color: var(--color-black);
+  --btn-link-bg-color: var(--color-gray);
+  --btn-link-outline-color: var(--color-white);
+
+  // Page Heading
+  --heading-sec-color: var(--color-white-opacity-50);
+  --heading-sec-gradient-before: linear-gradient(
+    to right,
+    rgba(13, 22, 32, 0),
+    var(--color-white-opacity-50)
+  );
+  --heading-sec-gradient-after: linear-gradient(
+    to right,
+    var(--color-white-opacity-50),
+    rgba(13, 22, 32, 0)
+  );
+  --subtitle-color: var(--color-white-opacity-40);
+
+  // Card Section
+  --card-bg-image: var(--gradient-light-soft);
+  --card-bg-color: transparent;
+  --card-sec-misc-color: var(--navy-lightest);
+  --card-sec-counter-color: var(--color-white-opacity-50);
+  --card-sec-counter-bg-image: var(--gradient-vader-base);
+  --card-meta-text-color: var(--gold-base);
+
+  // Form Section
+  --form-label-color: var(--color-white);
+  --profile-img-border-color: var(--vader-light);
+  --profile-img-camera-background-color: var(--color-black);
+
+  // Exchange Section
+  --exchange-emphasis-color: var(--gold-light);
+  --exchange-emphasis-secondary-color: var(--color-white);
+  --exchange-sec-bg-color: var(--color-black-opacity-30);
+  --exchange-desc-icon-background-image: var(--gradient-gold-slash);
+
+  // Points Rewards Section
+  --reward-gauge-progress-sec-bg-color: var(--color-white-opacity-20);
+  --reward-gauge-progress-sec-border-color: var(--color-white-opacity-20);
+  --reward-gauge-progress-bar-bg-color: var(--color-off-white-opacity-90);
+  --reward-gauge-hover-bg-shine: var(--gradient-white-shine);
+  --reward-list-bg-color: var(--color-black-opacity-10);
+  --reward-list-h3: var(--color-white);
+  --reward-list-h3-bg-color: var(--color-off-white-opacity-50);
+  --reward-exp-ul-bg-color: var(--color-black-opacity-20);
+  --reward-bonus-earned-bg-color: var(--gradient-vader-base);
+  --reward-overlay-text-color: var(--navy-lightest);
+  --reward-overlay-h2-color: var(--color-white);
+
+  // Milage Exchange Section
+  --mileage-label-text-alt-color: var(--color-white);
+  --mileage-label-result-color: var(--gold-light);
+  --mileage-bonus-note-bg-color: var(--color-vader-opacity-40);
+
+  // Purchase Section
+  --card-text-color: var(--color-white);
+  --card-border-color: var(--color-white-opacity-20);
+  --card-purchase-background-color: transparent;
+  --card-purchase-background-image:
+    linear-gradient(
+      135deg,
+      var(--color-white-opacity-30) 0%,
+      var(--color-black-opacity-10) 100%
+    ),
+    linear-gradient(
+      100deg,
+      var(--color-white-opacity-10) 25%,
+      var(--color-black-opacity-10) 25%
+    );
+  --card-purchase-border-color: var(--color-white-opacity-15);
+  --card-purchase-on-sale-plan-bg-image: -webkit-gradient(
+    linear,
+    left top,
+    right top,
+    from(rgba(203, 155, 81, 0.08)),
+    color-stop(16%, rgba(246, 226, 122, 0.23)),
+    color-stop(40%, rgba(246, 242, 192, 0.38)),
+    color-stop(60%, rgba(246, 242, 192, 0.38)),
+    color-stop(84%, rgba(246, 226, 122, 0.23)),
+    to(rgba(3, 155, 81, 0.08))
+  );
+  --card-bonus-pt-text-color: var(--gold-lightest);
+  --card-bonus-pt-del-text-color: var(--color-vader-opacity-80);
+  --card-bonus-pt-filter-saturate: 1;
+  --card-bonus-pt-border-color: var(--color-white-opacity-15);
+  --card-bonus-bg-gradient: var(--gradient-gold-belt);
+  --card-bonus-bg-color: transparent;
+  --card-bonus-bg-shadow: var(--shadow-md);
+  --card-bonus-pt-text-shadow:
+    1px 1px 1px #7f6133, 0 0 1em #e9e9e9,
+    0 0 0.2em var(--color-black-opacity-50);
+  --card-additional-info-text-color: var(--gold-light);
+  --card-btn-attention-text-color: var(--gold-light);
+  --plus-gauge-bg-color: var(--color-white-opacity-5);
+  --plus-gauge-slider-bg-color: var(--color-white-opacity-30);
+  --plus-gauge-bar-bg-color: var(--color-white-opacity-15);
+  --plus-list-icon-bg-image: var(--gradient-gold-slash);
+  --plus-current-text-color: var(--vader-dark);
+  --plus-current-emphasis-color: var(--color-gold-opacity-70);
+
+  // Notice Section
+  --notice-sec-bg-color: var(--color-black-opacity-10);
+  --notice-sec-a-outline-color: var(--color-white-opacity-30);
+  --notice-sec-header-bg-image: var(--gradient-gold-belt);
+  --notice-icon-bg-color: #fe3d2e;
+
+  // Error Box
+  --error-box-bg-color: var(--color-white-opacity-10);
+  --error-box-text-color: var(--color-white);
+
+  // Overlay and Dialog
+  --overlay-bg-color: var(--color-black-opacity-40);
+  --dialog-bg-color: var(--color-gray-opacity-20);
+  --dialog-button-color: var(--color-white);
+  --dialog-box-shadow: 0 0 10px var(--color-black-opacity-40);
+  --dialog-button-border-color: var(--color-white-opacity-35);
+  --dialog-button-hover-bg-image: linear-gradient(
+    99deg,
+    rgba(255, 255, 255, 0.18) 49%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0.18) 51%
+  );
+  --dialog-button-bg-color: var(--color-white-opacity-20);
+
+  // Footnotes
+  --footnotes-sec-text-color: var(--color-white-opacity-70);
+  --footnotes-sec-bg-color: var(--color-black-opacity-10);
+
+  // Footer
+  --footer-text-color: var(--color-white-opacity-70);
+  --footer-bg-color: var(--color-black-opacity-30);
+  --footer-language-color: var(--color-off-white-opacity-90);
+  --footer-doc-bg-color: var(--color-black-opacity-10);
+  --footer-doc-text-color: var(--color-black);
+  --footer-doc-language-color: var(--color-black);
+
+  // Pagination
+  --pagination-arrow-disable-color: var(--color-white-opacity-50);
+
+  /*######### PAGE ##########*/
+  // Cover Page
+  --cover-enter-btn-color: var(--gold-darkest);
+  --cover-enter-bg-color: linear-gradient(
+    to right,
+    #cb9b51 0%,
+    #f6e27a 25%,
+    #f6f2c0 50%,
+    #f6e27a 75%,
+    #cb9b51 100%
+  );
+  --cover-enter-btn-hover-shadow:
+    0 0 10px white, 0 0 15px #f5e17a, 0 0 15px #f6e68f;
+  --cover-age-verify-sec-bg-color: var(--color-white-opacity-10);
+
+  --cover-wl-enter-btn-color: var(--gold-base);
+
+  // Home Page
+  --banner-box-gradient: linear-gradient(
+    180deg,
+    rgba(34, 34, 34, 0.561) 70%,
+    #222222 100%
+  );
+  --sign-up-btn-bg-gradient: linear-gradient(
+    180deg,
+    var(--color-white-opacity-10) 0%,
+    var(--color-vader-opacity-0) 100%
+  );
+  --sign-up-btn-bg-gradient-pc: linear-gradient(
+    180deg,
+    var(--color-white-opacity-10) 0%,
+    var(--color-vader-opacity-0) 100%
+  );
+  --sign-up-btn-color: var(--gold-light);
+  --sign-up-btn-outline-color: var(--gold-light);
+  --sign-up-btn-bg-color: var(--color-white-opacity-0);
+  --home-slider-background-image: linear-gradient(
+    180deg,
+    rgba(34, 34, 34, 0.561) 70%,
+    #222222 100%
+  );
+  --home-slider-img-shadow: var(--shadow-md-darker);
+  --home-slider-dot-color: var(--color-off-white-opacity-30);
+  --home-slider-dot-color-active: var(--color-white);
+  --home-search-tag-x-mark-color: var(--color-white-opacity-70);
+  --home-view-toggle-color: var(--color-white-opacity-70);
+  --home-list-view-bg-color: transparent;
+  --home-thumb-meta-bg-color: var(--color-black-opacity-50);
+  --home-thumb-meta-text-color: var(--color-white);
+  --time-sale-bg-color: var(--vader-darkest);
+  --time-sale-text-color: var(--color-white);
+
+  // HOME > Newbie Banner (?)
+  --newbie-sale-color: #ec294e;
+  --newbie-date-bg-color: #009e39c2;
+  --newbie-en-sale-color: #6e4823;
+  --newbie-en-date-bg-color: #3b2712;
+
+  // PREVIEW
+  --preview-session-btn-bg-color: var(--color-black-opacity-20);
+  --preview-subtool-icon-filter-brightness: 1;
+  --preview-profile-sec-color: var(--color-white);
+  --preview-profile-sec-bg-color: var(--color-black-opacity-20);
+  --preview-review-textarea-bg-color: var(--color-vader-opacity-90);
+  --preview-review-textarea-placeholder-color: var(--color-white-opacity-60);
+  --preview-profile-tag-color: var(--vader-lightest);
+  --preview-profile-tag-border-color: var(--vader-lightest);
+  --preview-profile-fav-btn-color: var(--color-white);
+  --preview-profile-fav-border-color: var(--color-white);
+  --preview-subtool-icon-filter: none;
+}

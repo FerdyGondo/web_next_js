@@ -1,0 +1,87 @@
+.chat-message {
+  width: 60vw;
+  height: 40%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  position: absolute;
+  bottom: 4.3rem;
+  left: 0.625rem;
+  -webkit-mask-image: -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(35%, black));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+  mask-image: -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(35%, black));
+  mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+}
+
+.chat-message__inner {
+  z-index: 0;
+  max-height: 35rem;
+  width: auto;
+}
+
+.chat-message__list {
+  overflow-y: hidden;
+  -webkit-transform-origin: bottom left;
+          transform-origin: bottom left;
+}
+
+.chat-message__item {
+  /*background: rgba(0, 0, 0, 0.3);*/
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.1rem;
+  margin-bottom: 0.5rem;
+  -webkit-transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease;
+}
+
+.chat-message__author {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  border-radius: 100px;
+  -webkit-box-shadow: 0 0 1px 1px var(--color-white-opacity-20);
+          box-shadow: 0 0 1px 1px var(--color-white-opacity-20);
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  overflow: hidden;
+}
+.chat-message__author img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.chat-message__author--performer {
+  color: #fa7d96;
+}
+.chat-message__author--viewer {
+  color: var(--blue-accent-light);
+  background-color: var(--color-black-opacity-80);
+}
+
+.chat-message__comment {
+  font-size: 2rem;
+  color: var(--color-white);
+  line-height: 1.2;
+  text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.8);
+  word-break: break-all;
+  padding-top: 6px;
+}
+/*# sourceMappingURL=ChatMessage.css.map */

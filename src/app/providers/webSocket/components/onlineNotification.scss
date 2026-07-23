@@ -1,0 +1,214 @@
+.online-notification {
+  position: fixed;
+  right: 0;
+  bottom: 12px;
+  z-index: 120;
+  min-width: 194px;
+  max-width: calc(100vw - 16px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &-card {
+    position: relative;
+    padding: 4px 38px 4px 4px;
+    border-radius: 32px 0 0 32px;
+    color: #fff;
+    background: #ff3366a6;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  &-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  &-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &-body {
+    min-width: 0;
+  }
+
+  &-text {
+    display: -webkit-box;
+    overflow: hidden;
+    height: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    word-break: break-word;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &-ranking {
+    position: absolute;
+    left: 30px;
+    bottom: 7px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 18px;
+    padding: 0 8px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #ff6b7f78 0%, #ff2f55 100%);
+    box-shadow: 0 2px 8px rgba(255, 47, 85, 0.35);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    transform: skewX(-16deg);
+    transform-origin: center;
+
+    span {
+      font-size: 12px;
+    }
+  }
+}
+
+.online-notification-content {
+  a {
+    // Keep the click target on the anchor for GTM tracking.
+    * {
+      pointer-events: none;
+    }
+  }
+}
+
+.online-notification-avatar-wrap {
+  --ring-base-1: #2d5fb6;
+  --ring-base-2: #2d5fb6;
+  --ring-base-3: #2d5fb6;
+  --ring-glow: rgba(45, 95, 182, 0.45);
+  --ring-shine: rgba(255, 255, 255, 0.95);
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  // Base ring.
+  &::before {
+    inset: 0;
+    padding: 4px;
+    background: conic-gradient(
+      from 0deg,
+      var(--ring-base-1),
+      var(--ring-base-2),
+      var(--ring-base-1),
+      var(--ring-base-3),
+      var(--ring-base-1)
+    );
+    box-shadow:
+      0 0 6px var(--ring-glow),
+      0 0 14px var(--ring-glow);
+  }
+
+  // Animated shine.
+  &::after {
+    inset: -2px;
+    padding: 6px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 280deg,
+      rgba(255, 255, 255, 0.05) 300deg,
+      var(--ring-shine) 326deg,
+      rgba(255, 245, 210, 0.95) 338deg,
+      rgba(255, 255, 255, 0.15) 350deg,
+      transparent 360deg
+    );
+    filter: blur(4px);
+    opacity: 0.95;
+    animation: avatar-ring-rotate 2.2s linear infinite;
+  }
+
+  &.ranking-1st {
+    --ring-base-1: #c89f37;
+    --ring-base-2: #f7e48a;
+    --ring-base-3: #d09b2d;
+    --ring-glow: rgba(255, 211, 77, 0.55);
+    --ring-shine: rgba(255, 250, 210, 1);
+  }
+
+  &.ranking-2nd {
+    --ring-base-1: #9aa4b2;
+    --ring-base-2: #f1f4f8;
+    --ring-base-3: #7b8491;
+    --ring-glow: rgba(214, 221, 230, 0.5);
+    --ring-shine: rgba(255, 255, 255, 1);
+  }
+
+  &.ranking-3rd {
+    --ring-base-1: #a85a2a;
+    --ring-base-2: #d99a63;
+    --ring-base-3: #7e3f18;
+    --ring-glow: rgba(216, 140, 76, 0.45);
+    --ring-shine: rgba(255, 233, 214, 0.95);
+  }
+
+  &.freechat {
+    --ring-base-1: #7f45ff;
+    --ring-base-2: #c2a8ff;
+    --ring-base-3: #5d24da;
+    --ring-glow: rgba(137, 80, 255, 0.5);
+    --ring-shine: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.online-notification-avatar {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #111;
+  object-fit: cover;
+}
+
+@keyframes avatar-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

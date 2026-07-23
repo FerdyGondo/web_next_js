@@ -1,0 +1,35 @@
+@use "../abstracts/mixins" as *;
+
+.card-sec {
+  display: grid;
+  color: var(--card-text-color);
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 8px;
+  margin-bottom: 40px;
+
+  @include tablet {
+    gap: 16px 8px;
+  }
+
+  .card {
+    //min-width: 355px;
+    color: var(--card-text-color);
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    backdrop-filter: blur(40px);
+    background-color: var(--card-bg-color);
+    background-image: var(--card-bg-image);
+    //text-shadow: var(--card-text-shadow);
+    box-shadow: var(--shadow-xs-dark);
+
+    .card-sec-horizontal & {
+      border-radius: 1rem !important;
+    }
+
+    .card-meta {
+      color: var(--card-meta-text-color);
+    }
+  }
+}

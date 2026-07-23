@@ -1,0 +1,185 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+@use "@/app/assets/scss/abstracts/color" as *;
+
+.modal-freejoin {
+  //position: relative;
+
+  .modal-inner {
+    background-color: transparent !important;
+    background-image: var(--modal-freejoin-bg-image) !important;
+
+    .modal-content-container {
+      h2 {
+        font-size: 1.575rem;
+        line-height: 1.125;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        color: var(--modal-freejoin-h2-color) !important;
+        text-align: center;
+        text-wrap: balance;
+        background-image: var(--modal-freejoin-h2-bg-image);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+        margin-bottom: 0.75rem;
+      }
+
+      .comment {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+
+        p {
+          color: var(--modal-freejoin-p-color) !important;
+          text-align: center;
+          text-wrap: balance;
+          margin-bottom: 1rem;
+        }
+
+        ul {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          margin: 0;
+          gap: 0.75rem;
+          padding: 0 0 0 1.5rem;
+
+          li {
+            color: var(--modal-freejoin-li-color) !important;
+            position: relative;
+
+            &::before {
+              width: 1.5rem;
+              height: 1.5rem;
+              content: "";
+              position: absolute;
+              left: -2rem;
+              top: 50%;
+              transform: translateY(-50%);
+              background-size: contain;
+              background-repeat: no-repeat;
+              background-position: center center;
+            }
+
+            &:nth-child(1)::before {
+              background-image: url("/img/icon-speaker.svg");
+            }
+            &:nth-child(2)::before {
+              background-image: url("/img/icon-lovense.svg");
+            }
+            &:nth-child(3)::before {
+              background-image: url("/img/icon-twoshot.svg");
+            }
+            &:nth-child(4)::before {
+              background-image: url("/img/icon-coin.svg");
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.freejoin-ref .modal-inner .modal-content-container h2 {
+    font-size: 1.2rem !important;
+  }
+}
+
+// Add animation when modal is open
+.modal-open.modal-freejoin {
+  .modal-inner {
+    animation: modalFreeJoinSlideIn 0.2s cubic-bezier(0.215, 0.61, 0.355, 1)
+      0.15s forwards;
+    opacity: 0;
+  }
+}
+
+// Add animation when modal is closing
+.modal-closing.modal-freejoin {
+  animation: modalFadeOut 0.2s ease-out forwards;
+
+  .modal-inner {
+    animation: modalFreeJoinSlideOut 0.2s ease-out forwards;
+  }
+}
+
+@keyframes modalFreeJoinSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalFreeJoinSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+}
+
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.btn-freejoin-animate {
+  color: var(--modal-freejoin-btn-color) !important;
+  outline: 1px solid var(--modal-freejoin-btn-outline) !important;
+
+  --border-angle: 0turn; // For animation.
+  --main-bg: var(--modal-freejoin-btn-bg-image);
+  border: solid 1px transparent;
+  border-radius: 3rem;
+  --gradient-border: conic-gradient(
+    from var(--border-angle),
+    transparent 25%,
+    var(--modal-freejoin-btn-gradient-border-1),
+    var(--modal-freejoin-btn-gradient-border-2) 60%,
+    var(--modal-freejoin-btn-gradient-border-3) 90%,
+    transparent
+  );
+
+  background:
+    var(--main-bg) padding-box,
+    var(--gradient-border) border-box,
+    var(--main-bg) border-box;
+
+  background-position: center center;
+  animation: bg-spin 3s linear infinite;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--gold-lighter) !important;
+    --main-bg: conic-gradient(
+      from var(--border-angle),
+      var(--modal-freejoin-btn-bg-color-hover)
+    );
+    box-shadow: none;
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bg-spin {
+  to {
+    --border-angle: 1turn;
+  }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0turn;
+}

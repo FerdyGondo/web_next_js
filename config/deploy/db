@@ -1,0 +1,10 @@
+DB Account Name (Full Name, if personnel) (Required): hijichi
+Request Type (Required): New
+DB Account Type (Required): Development
+DB Server Name (Required): dbstg001.fbb
+Servers / IPs Permitted to Connect from (If Applicable): my local with VPN
+DB Name(s) (Required): dx
+Purpose of the Account (Required): For seemless login between DX and Monroo
+monroo admin was using vc_blue_adm, but to separate, we will create a new account
+Requested Group Memberships / Roles (If Applicable): n/a
+Access Rights (Required): select

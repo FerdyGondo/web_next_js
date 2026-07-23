@@ -1,0 +1,67 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#faq-page {
+  color: var(--color-black);
+
+  a {
+    color: var(--page-doc-accent-text-color);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 21px;
+    font-weight: 600;
+    max-width: 100%;
+    padding: 20px 0;
+
+    @include pc {
+      margin: 20px auto;
+    }
+
+    &:nth-child(n + 3) {
+      margin-top: 20px;
+    }
+  }
+
+  .notice-sec {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .collapse {
+    max-width: 100%;
+    color: var(--color-black);
+    border-right: none;
+    border-left: none;
+    border-bottom: none;
+
+    @include pc {
+      margin: auto;
+
+      &:hover {
+        color: var(--page-doc-accent-text-color);
+      }
+    }
+
+    .collapse-title {
+      padding: 1rem 4rem 1rem 0;
+      font-size: 17px;
+      // font-weight: 600;
+      letter-spacing: 0.012em;
+
+      &::after {
+        width: 0.75rem;
+        height: 0.75rem;
+        color: var(--page-doc-accent-text-color);
+      }
+    }
+
+    .collapse-content {
+      padding-left: inherit;
+
+      p {
+        padding: 1rem 0;
+      }
+    }
+  }
+}

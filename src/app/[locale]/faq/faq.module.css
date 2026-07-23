@@ -1,0 +1,88 @@
+#headerPopUpMenu {
+  box-shadow: none;
+}
+#content {
+  padding: 10px !important;
+  line-height: 160% !important;
+  color: #474747;
+  background-color: #fff;
+}
+#content h1 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+#content > p {
+  margin-bottom: 15px;
+  line-height: 160% !important;
+  font-size: 17px;
+}
+#content ul {
+  margin-bottom: 20px;
+}
+#content li {
+  margin-left: 20px;
+  margin-bottom: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
+  list-style: square;
+  font-size: 14px;
+  color: #2489ce;
+  border-bottom: 1px dashed #dadada;
+}
+#content h2 {
+  padding-left: 15px;
+  border-left: 3px solid #f09;
+  font-size: 24px;
+}
+.h2header {
+  padding-left: 15px;
+  border-left: 3px solid #f09;
+  font-size: 24px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.faqAnswer {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.faqAnswerList li {
+  list-style: decimal !important;
+  color: inherit !important;
+  border-bottom: none !important;
+  margin-left: 40px !important;
+}
+/* CMS New Styles */
+.h2 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+.accordion > dl > dt {
+  padding: 10px 32px 10px 10px;
+  border-bottom: #999 1px dotted;
+  position: relative;
+  cursor: pointer;
+}
+.accordion > dl > dt:after {
+  font-family: "FontAwesome";
+  content: "\f078";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  margin-top: -12px;
+  cursor: pointer;
+}
+.accordion > dl > dt.open {
+  border-bottom: none;
+}
+.accordion > dl > dt.open:after {
+  content: "\f077";
+}
+.accordion > dl > dd {
+  background: #f0f0f0;
+  padding: 10px;
+  border-bottom: #999 1px dotted;
+  font-size: 15px;
+  display: none;
+}

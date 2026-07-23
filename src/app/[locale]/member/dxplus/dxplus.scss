@@ -1,0 +1,304 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+// Card section is in the _purchase.scss
+#dxplus-page {
+  background: var(--background-gradient-angle);
+
+  .tooltip-toggle {
+    cursor: pointer;
+    position: relative;
+
+    &::before,
+    &::after {
+      color: #000000;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    &::before {
+      width: 230px;
+      position: absolute;
+      bottom: 24px;
+      left: -200px;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      background-color: #81dbf0b3;
+      -webkit-box-shadow: 0 6px 10px 0 var(--color-black-opacity-30);
+      box-shadow: 0 6px 10px 0 var(--color-black-opacity-30);
+      border-radius: 4px;
+      content: attr(aria-label);
+      padding: 0.5rem;
+      text-transform: none;
+      z-index: 99;
+    }
+
+    &::after {
+      width: 0;
+      position: absolute;
+      bottom: 18px;
+      left: 9px;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid #ade1f1;
+      content: " ";
+      font-size: 0;
+      line-height: 0;
+      margin-left: -5px;
+      z-index: 99;
+    }
+  }
+
+  /* GAUGE */
+  .gauge-sec {
+    width: 100%;
+    background-color: var(--plus-gauge-bg-color);
+    margin: 0 auto;
+    padding: 40px 10px 20px;
+
+    @include tablet {
+      padding: 64px 0 64px;
+    }
+
+    .intro {
+      margin-bottom: 2rem;
+
+      h2,
+      p {
+        text-align: center;
+      }
+
+      p {
+        color: #80858c;
+        font-size: 0.85rem;
+      }
+    }
+    .gauge-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 60px;
+
+      .set-value {
+        width: 100%;
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .box {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          input {
+            height: inherit;
+            outline: none;
+            padding: 0;
+          }
+        }
+
+        .value-label {
+          display: flex;
+          align-items: center;
+          padding-left: 0.3rem;
+        }
+
+        .value-pt {
+          display: flex;
+          align-items: center;
+          margin-left: 8px;
+
+          input {
+            width: 60px;
+            color: var(--bronze-base) !important;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            background: none;
+            border: none;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+  }
+
+  .slider {
+    appearance: none;
+    width: 100%;
+    background: var(--plus-gauge-slider-bg-color);
+    box-shadow:
+      0 20px 10px -20px var(--color-black-opacity-45) inset,
+      20px 0 10px -20px var(--color-black-opacity-45) inset;
+    border-radius: 40px;
+    outline: none;
+    transition: opacity 0.2s;
+  }
+
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff;
+    background-image: linear-gradient(43deg, #a0a0a0 0%, #ffffff 5%);
+    box-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.25),
+      0 2px 2px rgba(0, 0, 0, 0.25),
+      0 4px 4px rgba(0, 0, 0, 0.25),
+      0 8px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    border-radius: 100px;
+  }
+
+  .process-info {
+    display: flex;
+    flex-direction: column;
+
+    @include tablet {
+      flex-direction: row;
+      gap: 5rem;
+      padding: 0 10px;
+    }
+
+    .process-item {
+      width: 100%;
+      border-bottom: 1px dashed var(--border-color);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+      margin-bottom: 0px;
+      padding: 24px 10px;
+
+      @include tablet {
+        flex-direction: column;
+        gap: 32px;
+        border-bottom: none;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &.pro h4 {
+        color: var(--plus-pro-color);
+
+        span {
+          color: white;
+          font-size: 13px;
+        }
+      }
+
+      &.lite h4 {
+        color: var(--plus-lite-color);
+      }
+
+      h4 {
+        width: 45vw;
+        max-width: 120px;
+        height: 40px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        @include tablet {
+          align-items: center;
+        }
+      }
+
+      .process-bar-wrap {
+        width: 100%;
+        flex-grow: 1;
+
+        .process {
+          margin-bottom: 8px;
+
+          .info {
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+
+            .amount {
+              font-weight: 600;
+              margin-right: 4px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .bar {
+    width: 100%;
+    height: 26px;
+    background-color: var(--plus-gauge-bar-bg-color);
+    -webkit-box-shadow:
+      0 20px 10px -20px rgba(0, 0, 0, 0.25) inset,
+      20px 0 10px -20px rgba(0, 0, 0, 0.25) inset;
+    box-shadow:
+      0 20px 10px -20px rgba(0, 0, 0, 0.25) inset,
+      20px 0 10px -20px rgba(0, 0, 0, 0.25) inset;
+    border-radius: 2px;
+    position: relative;
+
+    .processing {
+      background-color: var(--plus-pro-color);
+      width: 0%;
+      height: 26px;
+      border-radius: 2px;
+      -webkit-box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.06),
+        0 2px 2px rgba(0, 0, 0, 0.1),
+        0 4px 4px rgba(0, 0, 0, 0.14),
+        0 8px 8px rgba(0, 0, 0, 0.18);
+      box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.06),
+        0 2px 2px rgba(0, 0, 0, 0.1),
+        0 4px 4px rgba(0, 0, 0, 0.14),
+        0 8px 8px rgba(0, 0, 0, 0.18);
+      position: absolute;
+    }
+  }
+
+  .lite .bar .processing {
+    background-color: var(--plus-lite-color);
+  }
+
+  .regular .bar .processing {
+    background-color: #969696;
+  }
+
+  /* Footnote */
+  .footnotes-sec {
+    ul {
+      list-style: none;
+      padding-left: 24px;
+
+      li {
+        position: relative;
+        margin-bottom: 0.5rem;
+
+        &:last-child {
+          margin-bottom: none;
+        }
+
+        &::before {
+          content: "※";
+          width: 20px;
+          height: 20px;
+          position: absolute;
+          left: -24px;
+        }
+      }
+    }
+  }
+}

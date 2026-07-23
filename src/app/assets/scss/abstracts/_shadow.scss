@@ -1,0 +1,195 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:list";
+
+// Shadow Variables
+$shadow-color-default: rgba(0, 0, 0, 0.1);
+$shadow-color-faded: rgba(0, 0, 0, 0.15);
+$shadow-color-dark: rgba(0, 0, 0, 0.25);
+$shadow-color-darker: rgba(0, 0, 0, 0.85);
+$shadow-color-light: rgba(0, 0, 0, 0.05);
+$shadow-color-lighter: var(--color-white-opacity-10);
+
+// Shadow Maps
+$shadows: (
+  "none": none,
+  "xxs": (
+    "default": 0 0 0 1px $shadow-color-default,
+    "dark": 0 1px 2px $shadow-color-dark,
+    "darker": 0 1px 1px $shadow-color-darker,
+  ),
+  "xs": (
+    "default": 0 1px 2px $shadow-color-default,
+    "dark": 0 1px 2px $shadow-color-dark,
+    "darker": 0 1px 1px $shadow-color-darker,
+  ),
+  "sm": (
+    "default": 0 1px 3px $shadow-color-default,
+    "dark": 0 1px 5px $shadow-color-dark,
+    "darker": 0 1px 10px $shadow-color-darker,
+  ),
+  "md": (
+    "default": 0 4px 6px $shadow-color-default,
+    "dark": 0 4px 6px $shadow-color-dark,
+    "darker": 0 0px 20px $shadow-color-darker,
+  ),
+  "lg": (
+    "default": 0 10px 15px $shadow-color-default,
+    "dark": 0 10px 15px $shadow-color-dark,
+  ),
+  "inset-xs": (
+    "default": (
+      inset 1px 1px 4px $shadow-color-light,
+      inset -1px -1px 4px $shadow-color-light,
+    ),
+    "dark": (
+      inset 1px 1px 4px $shadow-color-default,
+      inset -1px -1px 4px $shadow-color-default,
+    ),
+    "darker": (
+      inset 1px 1px 4px 1px $shadow-color-darker,
+      inset -1px -1px 4px 1px $shadow-color-darker,
+    ),
+  ),
+  "inset-sm": (
+    "default": (
+      inset 2px 2px 8px $shadow-color-light,
+      inset -2px -2px 8px $shadow-color-light,
+    ),
+    "dark": (
+      inset 2px 2px 8px $shadow-color-default,
+      inset -2px -2px 8px $shadow-color-default,
+    ),
+    "darker": (
+      inset 2px 2px 8px 2px $shadow-color-darker,
+      inset -2px -2px 8px 2px $shadow-color-darker,
+    ),
+  ),
+  "inset-md": (
+    "default": (
+      inset 4px 4px 12px $shadow-color-light,
+      inset -4px -4px 12px $shadow-color-light,
+    ),
+    "dark": (
+      inset 4px 4px 12px $shadow-color-default,
+      inset -4px -4px 12px $shadow-color-default,
+    ),
+    "darker": (
+      inset 4px 4px 12px 3px $shadow-color-darker,
+      inset -4px -4px 12px 3px $shadow-color-darker,
+    ),
+  ),
+  "inset-lg": (
+    "default": (
+      inset 8px 8px 16px $shadow-color-light,
+      inset -8px -8px 16px $shadow-color-light,
+    ),
+    "dark": (
+      inset 8px 8px 16px $shadow-color-default,
+      inset -8px -8px 16px $shadow-color-default,
+    ),
+    "darker": (
+      inset 8px 8px 16px 4px $shadow-color-darker,
+      inset -8px -8px 16px 4px $shadow-color-darker,
+    ),
+  ),
+  "inset-xl": (
+    "default": (
+      inset 12px 12px 24px $shadow-color-light,
+      inset -12px -12px 24px $shadow-color-light,
+    ),
+    "dark": (
+      inset 12px 12px 24px $shadow-color-default,
+      inset -12px -12px 24px $shadow-color-default,
+    ),
+    "darker": (
+      inset 12px 12px 24px 6px $shadow-color-darker,
+      inset -12px -12px 24px 6px $shadow-color-darker,
+    ),
+  ),
+  "inset-above-lg": (
+    "default": (
+      inset 0px 30px 60px -12px $shadow-color-faded,
+      inset 0px 18px 36px -18px $shadow-color-faded,
+    ),
+    "dark": (
+      inset 0px 30px 60px -12px $shadow-color-default,
+      inset 0px 18px 36px -18px $shadow-color-default,
+    ),
+    "darker": (
+      inset 0px 30px 60px -12px $shadow-color-darker,
+      inset 0px 18px 36px -18px $shadow-color-darker,
+    ),
+  ),
+);
+// Text Shadow Maps
+$text-shadows: (
+  "none": none,
+  "sm": 0 1px 2px rgba(0, 0, 0, 0.5),
+  "sm-dark": 1px 1px 1px rgba(0, 0, 0, 0.75),
+  "md": 1px 2px 4px rgba(0, 0, 0, 0.5),
+  "lg": 0 4px 8px rgba(0, 0, 0, 0.5),
+  "glow": 0 0 10px rgba(255, 255, 255, 0.5),
+  "sharp": 1px 1px 0 rgba(0, 0, 0, 0.5),
+  "outline": (
+    -1px -1px 0 rgba(0, 0, 0, 0.3),
+    1px -1px 0 rgba(0, 0, 0, 0.3),
+    -1px 1px 0 rgba(0, 0, 0, 0.3),
+    1px 1px 0 rgba(0, 0, 0, 0.3),
+  ),
+);
+
+// Shadow Mixins
+@mixin shadow($level: "md", $variant: "default") {
+  @if map.has-key($shadows, $level) {
+    $shadow-map: map.get($shadows, $level);
+    box-shadow: map.get($shadow-map, $variant);
+  }
+}
+
+// Inset Shadow Mixin
+@mixin inset-shadow(
+  $color: $shadow-color-default,
+  $blur: 4px,
+  $spread: 0,
+  $offset-x: 0,
+  $offset-y: 0
+) {
+  box-shadow: inset $offset-x $offset-y $blur $spread $color;
+}
+
+// Text Shadow Mixin
+@mixin text-shadow($level: "md") {
+  @if map.has-key($text-shadows, $level) {
+    $shadow: map.get($text-shadows, $level);
+    @if meta.type-of($shadow) == "list" {
+      text-shadow: $shadow;
+    } @else {
+      text-shadow: $shadow;
+    }
+  }
+}
+
+// CSS Custom Properties
+:root {
+  // Box shadows
+  @each $level, $variants in $shadows {
+    @if $level != "none" {
+      --shadow-#{$level}: #{map.get($variants, "default")};
+      --shadow-#{$level}-dark: #{map.get($variants, "dark")};
+      --shadow-#{$level}-darker: #{map.get($variants, "darker")};
+    }
+  }
+
+  // Text shadows
+  @each $level, $shadow in $text-shadows {
+    @if $level != "none" {
+      @if meta.type-of($shadow) == "list" and $level == "outline" {
+        // Only for outline which has multiple shadows
+        --text-shadow-#{$level}: #{list.join($shadow, ",")};
+      } @else {
+        --text-shadow-#{$level}: #{$shadow};
+      }
+    }
+  }
+}

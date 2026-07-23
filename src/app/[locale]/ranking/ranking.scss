@@ -1,0 +1,178 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#ranking-page {
+  font-size: 1rem;
+  background: var(--background-gradient-angle);
+
+  .form-control {
+    margin-left: auto;
+
+    .cursor-pointer {
+      justify-content: right;
+
+      .label-text {
+        color: var(--body-text-color);
+      }
+
+      input {
+        margin-left: 10px;
+      }
+
+      .toggle {
+        border-color: var(--toggle-border-color);
+        background-color: var(--toggle-bg-color);
+      }
+    }
+  }
+
+  ul {
+    li.card {
+      counter-increment: rank;
+      border-radius: 2px !important;
+
+      a {
+        display: grid;
+        grid-template-columns: 8.3rem 1fr;
+        gap: 4px;
+        align-items: center;
+        overflow: hidden;
+
+        @include pc {
+          grid-template-columns: 10.6126rem 1fr;
+        }
+
+        &::before {
+          content: counter(rank);
+          position: absolute;
+          top: 8px;
+          left: 0;
+          width: 36px;
+          height: 36px;
+          font-size: 1.2rem;
+          font-weight: bold;
+          text-align: center;
+          color: var(--card-sec-counter-color);
+        }
+
+        .grid-item {
+          display: grid;
+          justify-content: center;
+          align-items: center;
+          margin: auto;
+        }
+
+        .pf-info-sec {
+          justify-content: left;
+          width: 100%;
+          margin-left: 10px;
+
+          strong {
+            display: inline-flex;
+
+            .icon-vw,
+            .two-shot-duration {
+              @include icon-box-bg-black;
+              line-height: 24px;
+              margin-left: 8px;
+            }
+          }
+
+          .pf-message,
+          .pf-schedule {
+            min-width: 11rem;
+            max-width: 13.9rem;
+            font-size: 0.8rem;
+            color: var(--card-meta-text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            @include pc {
+              max-width: 15rem;
+            }
+          }
+
+          .pf-schedule {
+            @include schedule-slider;
+
+            span {
+              display: inline-block;
+              font-size: 0.7rem;
+              font-weight: normal;
+            }
+          }
+        }
+
+        .thumb-sec {
+          position: relative;
+          overflow: hidden;
+          padding-left: 37px;
+
+          .pf-status-sec {
+            position: absolute;
+            width: 4.625rem;
+            height: 0.75rem;
+            font-size: 0.5rem;
+            bottom: 0;
+            right: 0;
+            @include pf-status-sec;
+          }
+
+          .free-chat {
+            @include free-chat;
+          }
+
+          .chat-mode {
+            @include chat-mode;
+          }
+
+          .vibe-mode {
+            @include vibe-mode;
+          }
+
+          .w-vibe-mode {
+            @include w-vibe-mode;
+          }
+
+          .t-vibe-mode {
+            @include t-vibe-mode;
+          }
+
+          .two-shot-mode {
+            @include two-shot-mode;
+          }
+
+          .standby-mode {
+            @include standby-mode;
+          }
+
+          .offline-mode {
+            @include offline-mode;
+          }
+
+          .callme-mode {
+            @include callme-mode;
+          }
+        }
+      }
+    }
+  }
+}
+
+@include zoom;
+@include shine;
+
+@keyframes autoplay-slideItem2 {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  50.001%,
+  96% {
+    transform: translateX(100%);
+  }
+}

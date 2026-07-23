@@ -1,0 +1,326 @@
+@use "@/app/assets/scss/abstracts/mixins" as *;
+
+#mileage-exchange-page.exchange-sec {
+  color: var(--body-text-color-off);
+
+  .exchange-convert-sec {
+    .exchange-table-sec {
+      margin: 0 auto 20px;
+
+      .exchange-table-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        position: relative;
+        gap: 1rem;
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .label {
+          font-size: inherit;
+          white-space: nowrap;
+          grid-column: 1;
+        }
+
+        .amount {
+          width: 100%; // Important
+          color: var(--mileage-label-text-alt-color);
+          text-align: right;
+          position: relative;
+          grid-column: 2;
+
+          input {
+            text-align: right;
+            padding-right: 3.4rem;
+          }
+
+          .prefix {
+            font-style: normal;
+            color: var(--mileage-label-text-alt-color);
+            opacity: 0.7;
+            position: absolute;
+            top: 50%;
+            right: 0.4rem;
+            transform: translateY(-50%);
+          }
+        }
+
+        &.result {
+          .label,
+          .amount {
+            color: var(--mileage-label-result-color);
+            font-size: 1.125rem;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+    button {
+      min-width: 240px;
+      margin: 0 auto 60px;
+    }
+
+    p {
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .rewards-info-sec {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .reward-option {
+        // text-align: center;
+        width: 45%;
+
+        h3 {
+          margin-bottom: 20px;
+          font-size: 1.1rem;
+          font-weight: 600;
+
+          i {
+            display: block;
+            margin-left: inherit;
+
+            @include tablet {
+              margin-left: 10px;
+            }
+          }
+        }
+
+        p {
+          margin-top: 10px;
+          font-size: inherit;
+          .fa-chevron-down,
+          .fa-chevrons-down {
+            display: block;
+          }
+        }
+      }
+
+      .left-side-sec {
+        text-align: right;
+
+        p {
+          text-align: right;
+
+          .fa-chevron-down {
+            // margin-right: 28%;
+            margin-right: 2.6rem;
+          }
+        }
+      }
+
+      .right-side-sec {
+        text-align: left;
+
+        p {
+          text-align: left;
+
+          .fa-chevron-down {
+            margin-left: 28%;
+            margin-left: 2.6rem;
+          }
+        }
+      }
+
+      .divider {
+        width: 1px;
+        height: auto;
+        margin: 0;
+        background-color: var(--border-color);
+      }
+    }
+
+    // .reward-option {
+    //   text-align: center;
+    //   width: 45%;
+    // }
+
+    // .divider {
+    //   height: auto;
+    //   width: 2px;
+    //   background-color: #ccc;
+    // }
+  }
+
+  .exchange-bonus-sec {
+    .mileage-bonus-list-sec {
+      max-width: 680px;
+      margin: auto;
+
+      h2 {
+        margin-bottom: 16px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      p {
+        text-align: left;
+        line-height: 1.625;
+        outline: 1px solid var(--border-color);
+        background-color: var(--mileage-bonus-note-bg-color);
+        border-radius: 4px;
+        margin-bottom: 40px;
+        padding: 24px;
+
+        @include tablet {
+          outline: none;
+          background-color: transparent;
+          padding: 0;
+        }
+      }
+
+      ul {
+        padding: 0 0.25rem;
+        margin-bottom: 60px;
+
+        li,
+        .bonus-earned {
+          display: grid;
+          grid-template-columns: 26px 1fr;
+          align-items: baseline;
+          padding: 20px 0;
+          border-bottom: 1px dotted var(--border-color);
+
+          i {
+            color: var(--mileage-label-result-color);
+            display: inline-block;
+            margin-right: 14px;
+            opacity: 0.8;
+          }
+
+          a {
+            position: relative;
+            padding-right: 40px;
+
+            &::after {
+              color: #b6c3dd;
+              font-family: "Font Awesome 6 Pro";
+              content: "\f105";
+              position: absolute;
+              top: 50%;
+              right: 12px;
+              transform: translateY(-50%);
+            }
+
+            .label {
+              color: var(--exchange-emphasis-color);
+              padding-left: 0;
+            }
+
+            .bonus-point-sec {
+              span {
+                @include shining-label;
+              }
+            }
+
+            small {
+              display: inline-block;
+              margin-top: 10px;
+              font-size: 1rem;
+            }
+          }
+          .bonus-plain {
+            .label {
+              color: var(--exchange-emphasis-color);
+              padding-left: 0;
+            }
+
+            ul {
+              margin-bottom: inherit;
+              padding: 0;
+
+              li {
+                display: block;
+                border-bottom: none;
+                padding: 6px 0;
+              }
+            }
+          }
+        }
+
+        .bonus-earned {
+          i {
+            color: var(--mileage-label-result-color);
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .overlay {
+    .dialog {
+      width: 90%;
+      text-align: left;
+      padding: 30px 50px;
+      color: #b6c3dd;
+
+      h2 {
+        margin-bottom: 24px;
+        font-size: 1.1rem;
+        text-align: center;
+        color: #fff;
+      }
+
+      p {
+        margin-bottom: 10px;
+        line-height: 150%;
+      }
+
+      .form-control {
+        .exp_sec {
+          font-size: 0.9rem;
+          line-height: 150%;
+        }
+      }
+
+      .consent-checkbox {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin: 10px 0 50px;
+
+        input {
+          margin-right: 10px;
+          border: 1px solid #cdcdcd;
+          background-color: #000;
+        }
+      }
+
+      // .error-sec {
+      //   @include error-color;
+      // }
+    }
+
+    .error-sec {
+      @include error-color;
+    }
+  }
+}
+
+@include zoom;
+@include shine;
+
+@keyframes autoplay-slideItem2 {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  50.001%,
+  96% {
+    transform: translateX(100%);
+  }
+}
